@@ -8,6 +8,14 @@ const path = require('path');
 const { HttpsProxyAgent } = require('https-proxy-agent');
 
 const proxy = process.env.PROXY;
+let agent = null;
+
+if (proxy && proxy.trim()) {
+    agent = new HttpsProxyAgent(proxy);
+    console.log("✅ Proxy enabled");
+} else {
+    console.log("Running without proxy");
+}
 
 const agent = new HttpsProxyAgent(proxy);
 
